@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho-Kho Strategic AI — Field Positioning &amp; GA Optimization Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-card">
+        <div class="brand-badge">AI STRATEGY STUDIO</div>
+        <h1>KHO-KHO STRATEGY AI</h1>
+        <p>2D Field Positioning Optimizer &bull; Genetic Algorithm</p>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">NAVIGATION</div>
+        <button class="nav-btn active" data-view="court">Court Simulator &amp; Dashboard</button>
+        <button class="nav-btn" data-view="analytics">Analytics &amp; Graphs</button>
+        <button class="nav-btn" data-view="strategy">Player Strategy Analysis</button>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">GA PARAMETERS</div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Population Size</span>
+            <strong id="val-pop">50</strong>
+          </div>
+          <input type="range" id="inp-pop" min="10" max="150" step="5" value="50" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Generations</span>
+            <strong id="val-gen">100</strong>
+          </div>
+          <input type="range" id="inp-gen" min="20" max="250" step="10" value="100" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Mutation Rate</span>
+            <strong id="val-mut">0.15</strong>
+          </div>
+          <input type="range" id="inp-mut" min="0.01" max="0.50" step="0.01" value="0.15" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Crossover Rate</span>
+            <strong id="val-cx">0.80</strong>
+          </div>
+          <input type="range" id="inp-cx" min="0.10" max="1.00" step="0.05" value="0.80" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Selection Method</span>
+          </div>
+          <div class="segmented" id="seg-selection">
+            <button type="button" class="seg-btn active" data-val="tournament">Tournament</button>
+            <button type="button" class="seg-btn" data-val="roulette">Roulette</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="inp-seed">Seed</label>
+          <input type="number" id="inp-seed" value="42" placeholder="Random" />
+        </div>
+
+        <div class="control-group">
+          <select id="inp-scenario">
+            <option value="default">Default Scenario (3 Defenders)</option>
+            <option value="random">Random Defenders</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <button id="btn-run" class="btn btn-primary" type="button">Run Optimization</button>
+        <div class="btn-row">
+          <button id="btn-stop" class="btn btn-danger" type="button" disabled>Stop</button>
+          <button id="btn-reset" class="btn btn-secondary" type="button">Reset</button>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="status-text" class="status-text">Ready</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="top-header">
+        <div>
+          <h2>Optimizing Strategic Play and Field Positioning in Kho-Kho Using Genetic Algorithms</h2>
+          <p class="subtitle">Simplified 2D Mathematical Simulation (27 m &times; 16 m Court &bull; 9 Chasers vs. 3 Defenders)</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-export-png" class="btn btn-outline" type="button">Export Court PNG</button>
+          <button id="btn-export-json" class="btn btn-outline" type="button">Export JSON</button>
+        </div>
+      </header>
+
+      <!-- 7 KPI Metric Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">INITIAL FITNESS</span>
+          <span class="kpi-val text-slate" id="kpi-init-fit">-</span>
+          <span class="kpi-sub">Gen 0 Best</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">OPTIMIZED FITNESS</span>
+          <span class="kpi-val text-cyan" id="kpi-opt-fit">-</span>
+          <span class="kpi-sub">Final Best</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">IMPROVEMENT</span>
+          <span class="kpi-val text-green" id="kpi-gain">-</span>
+          <span class="kpi-sub" id="kpi-gain-sub">Fitness Gain</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">ESCAPE SPACE</span>
+          <span class="kpi-val text-red" id="kpi-escape">-</span>
+          <span class="kpi-sub" id="kpi-escape-sub">Initial &rarr; Opt</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">MOVE DISTANCE</span>
+          <span class="kpi-val text-gold" id="kpi-move">-</span>
+          <span class="kpi-sub" id="kpi-move-sub">Weighted Chaser</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">GENERATIONS</span>
+          <span class="kpi-val text-purple" id="kpi-gens">-</span>
+          <span class="kpi-sub" id="kpi-gens-sub">Executed</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">BEST ARRANGEMENT</span>
+          <span class="kpi-val text-emerald" id="kpi-best">-</span>
+          <span class="kpi-sub" id="kpi-best-sub">Spacing / Cov / Pen</span>
+        </div>
+      </section>
+
+      <!-- Tab 1: Court Simulator -->
+      <section id="view-court" class="view-panel active">
+        <div class="layer-toolbar">
+          <span class="toolbar-title">Court Layers:</span>
+          <label class="toggle-chip"><input type="checkbox" id="tgl-heatmap" checked /> Coverage Heatmap</label>
+          <label class="toggle-chip"><input type="checkbox" id="tgl-escape" checked /> Defender Escape Space</label>
+          <label class="toggle-chip"><input type="checkbox" id="tgl-zones" checked /> Coverage Zones (4.5 m)</label>
+          <label class="toggle-chip"><input type="checkbox" id="tgl-vectors" checked /> Movement Vectors</label>
+          <label class="toggle-chip"><input type="checkbox" id="tgl-distances" checked /> Distance Indicators</label>
+        </div>
+
+        <div class="courts-grid">
+          <div class="court-card">
+            <div class="court-card-head">
+              <h3>INITIAL FIELD ARRANGEMENT (Gen 0 Best)</h3>
+              <span id="init-court-sub" class="court-sub">-</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-init-court"></canvas>
+            </div>
+          </div>
+
+          <div class="court-card">
+            <div class="court-card-head">
+              <h3 id="opt-court-title">GA-OPTIMIZED ARRANGEMENT</h3>
+              <span id="opt-court-sub" class="court-sub">-</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-opt-court"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Analytics & Graphs -->
+      <section id="view-analytics" class="view-panel">
+        <div class="analytics-grid">
+          <div class="chart-card">
+            <h4>1. Fitness Evolution (Best &amp; Average vs. Generations)</h4>
+            <div class="chart-wrap"><canvas id="chart-convergence"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>2. Player Movement Displacement (Initial &rarr; Optimized)</h4>
+            <div class="chart-wrap"><canvas id="chart-displacement"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>3. Escape-Space &amp; Court Coverage Comparison</h4>
+            <div class="chart-wrap"><canvas id="chart-escape"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>4. Chaser Movement &amp; Pursuit Distance Comparison</h4>
+            <div class="chart-wrap"><canvas id="chart-distance"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Strategy Analysis -->
+      <section id="view-strategy" class="view-panel">
+        <div class="strategy-grid">
+          <div class="strategy-card">
+            <h4>PLAYER POSITIONING &amp; MOVEMENT TABLE</h4>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Player</th>
+                    <th>Initial (X, Y)</th>
+                    <th>Optimized (X, Y)</th>
+                    <th>Moved</th>
+                    <th>Nearest Def (Init &rarr; Opt)</th>
+                  </tr>
+                </thead>
+                <tbody id="movement-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="strategy-card">
+            <h4>DATA-VERIFIED STRATEGY &amp; FITNESS ANALYSIS</h4>
+            <div class="decomp-grid" id="decomp-cards"></div>
+            <pre id="strategy-report" class="strategy-report"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="court-tooltip" class="court-tooltip hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+1. WHY THE OPTIMIZED ARRANGEMENT SCORED HIGHER (MATHEMATICAL BREAKDOWN)
+   - Total Fitness Change: 87.61 -> 93.30 (+5.68 points)
+   - Escape-Space Reduction Contribution (weight 0.45): +4.17 pts
+   - Movement-Distance Reduction Contribution (weight 0.35): +1.03 pts
+   - Court-Coverage Change Contribution (weight 0.20): +0.49 pts
+   - Physical Realism Penalty Change: -0.00 pts (final penalty: 0.00, min spacing: 1.98 m)
+
+2. ESCAPE-SPACE & CHASER MOVEMENT-DISTANCE CHANGES
+   - Defender Escape Space dropped from 14.70% (63.50 m^2) to 5.44% (23.50 m^2), a net change of -40.00 m^2.
+   - Weighted Chaser Movement Distance changed from 2.54 m to 1.61 m (-0.93 m).
+   - Average Pursuit Distance (nearest chaser per defender) changed from 1.94 m to 0.99 m.
+   - Strategic Coverage Ratio changed from 85.30% to 87.73% (within 4.5 m reach radius).
+
+3. CHASER REPOSITIONING SUMMARY
+   - 9 of 9 chasers shifted by at least 0.25 m (average displacement: 1.91 m, total squad shift: 17.22 m).
+   - Largest adjustment: C7 moved 5.30 m from (18.71, 0.61) to (14.46, 3.77) near Defender D2.
+   - Smallest adjustment: C1 moved 1.02 m from (3.88, 12.57) to (4.57, 11.83).
+
+4. PER-DEFENDER CONTAINMENT IMPACT
+   - Defender D1 at (6.5, 12.5): nearest chaser C8 (2.13 m) -> C8 (1.00 m); chasers within 4.5 m: 2 -> 2; Voronoi escape area: 18.75 -> 11.25 m^2.
+   - Defender D2 at (13.5, 4.0): nearest chaser C5 (2.15 m) -> C7 (0.99 m); chasers within 4.5 m: 2 -> 3; Voronoi escape area: 18.00 -> 4.25 m^2.
+   - Defender D3 at (21.0, 11.5): nearest chaser C9 (1.53 m) -> C9 (1.00 m); chasers within 4.5 m: 2 -> 2; Voronoi escape area: 26.75 -> 8.00 m^2.
