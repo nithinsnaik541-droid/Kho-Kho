@@ -1,40 +1,28 @@
 # Optimizing Strategic Play and Field Positioning in Kho-Kho Using Genetic Algorithms
 
-A modern sports analytics and AI strategy optimization desktop application built with **Python**, **CustomTkinter**, **Matplotlib**, and **NumPy**.
+A clean, modern Python desktop application and 2D simulation using **Python**, **CustomTkinter**, **Matplotlib**, and **NumPy**.
 
 > **Note:** This is a simplified 2D mathematical simulation (`27 m × 16 m` court, 9 chasers vs. 3 defenders) designed for undergraduate engineering demonstration.
 
-## Project Structure
-- `app.py` — Modern dark-themed **CustomTkinter** desktop application with sidebar navigation, live parameter sliders, Start/Stop/Reset controls, 7 KPI metric cards, interactive court layers, analytics suite, and player strategy analysis.
-- `pro_visuals.py` — Broadcast-style dark-theme Kho-Kho court renderer (mowed turf stripes, Gaussian coverage heatmap, Voronoi escape zones, reach rings, displacement vectors, distance pills) and 4-panel analytics suite.
-- `strategy_analyzer.py` — Data-verified player movement table, per-defender containment breakdown, and exact mathematical fitness gain decomposition.
-- `court_model.py` — Module 1: 2D Kho-Kho court geometry (`27 m × 16 m`) and boundary clamping.
+## Main Project Files
+- `khokho_optimizer.py` — **Final Desktop App**: clean single-screen dark UI with 4 GA controls, 4 KPI cards, side-by-side Initial vs. Optimized courts, Fitness vs. Generations curve, and Before vs. After comparison bar chart.
+- `main.py` — Main launcher (runs `khokho_optimizer.py` by default; supports `--cli --no-show` or `--full-studio`).
+- `court_model.py` — Module 1: 2D Kho-Kho court dimensions (`27 m × 16 m`) and boundary clamping.
 - `position_generator.py` — Module 2: Random and tactical player position generators.
-- `fitness.py` — Module 3: Multi-objective fitness function with escape space, movement distance, coverage, and physical realism penalties.
-- `genetic_algorithm.py` — Module 4: Genetic Algorithm engine (Tournament/Roulette selection, crossover, Gaussian mutation, elitism, convergence, and live progress/stop hooks).
-- `visualization.py` — Classic Matplotlib charts & CLI reporting.
-- `main.py` — Unified launcher (desktop app by default, or `--cli` / `--no-show` for headless/Colab runs).
-- `test_simulation.py` — Automated unit & integration test suite.
+- `fitness.py` — Module 3: Multi-objective fitness function (escape space, movement distance, coverage, and overlap penalties).
+- `genetic_algorithm.py` — Module 4: Genetic Algorithm engine (Tournament/Roulette selection, crossover, mutation, elitism, and convergence).
+- `test_simulation.py` — Automated validation test suite (`8/8` tests).
+- `PROJECT_REPORT.md` — Complete academic report, slide outline, and viva Q&A.
+- `vercel_app/` — Optional web deployment version (Python serverless API + HTML5 Canvas UI).
 
-## Installation
-```bash
-pip install -r requirements.txt
-```
-
-## How to Run
-### Launch Modern Sports Analytics Desktop App
+## How to Run (PowerShell)
 ```powershell
+# Launch the final desktop application
 .\.venv\Scripts\python.exe main.py
-# or directly:
-.\.venv\Scripts\python.exe app.py
-```
 
-### Run Automated Validation Tests
-```powershell
+# Run all automated validation tests
 .\.venv\Scripts\python.exe test_simulation.py
-```
 
-### Run Headless CLI / Google Colab Mode
-```powershell
+# Optional: run headless CLI / Google Colab mode
 .\.venv\Scripts\python.exe main.py --cli --no-show
 ```

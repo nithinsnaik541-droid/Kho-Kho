@@ -129,6 +129,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     parser.add_argument("--output-dir", type=str, default="outputs", help="Folder for PNG outputs")
     parser.add_argument(
+        "--full-studio",
+        action="store_true",
+        help="Launch the advanced multi-tab Kho-Kho Strategy Studio (app.py)",
+    )
+    parser.add_argument(
         "--cli",
         action="store_true",
         help="Run in CLI/script mode instead of launching the desktop GUI",
@@ -186,10 +191,14 @@ if __name__ == "__main__":
                 output_dir=args.output_dir,
                 show_plots=not args.no_show,
             )
-        else:
+        elif args.full_studio:
             from app import launch_desktop_app
 
             launch_desktop_app()
+        else:
+            from khokho_optimizer import launch_balanced_app
+
+            launch_balanced_app()
     except Exception as exc:
         print(f"[Error] Simulation failed: {exc}")
         raise
